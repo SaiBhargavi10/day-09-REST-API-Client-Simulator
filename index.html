@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>REST API Client Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="header">
+  <h1>REST API Client Simulator</h1>
+  <p>Learn GET and POST requests step by step</p>
+</header>
+
+<main class="container">
+
+  <!-- REQUEST SETUP -->
+  <section class="card">
+    <h2>1️⃣ Request Setup</h2>
+
+    <label>Request Method</label>
+    <select id="methodSelect">
+      <option value="GET">GET – Fetch data</option>
+      <option value="POST">POST – Send data</option>
+    </select>
+
+    <label>Sample Requests</label>
+    <div class="samples">
+      <button data-type="GET" data-url="https://jsonplaceholder.typicode.com/posts">GET Posts</button>
+      <button data-type="GET" data-url="https://jsonplaceholder.typicode.com/users">GET Users</button>
+      <button data-type="POST">POST New Post</button>
+    </div>
+
+    <label>API URL</label>
+    <input id="endpointInput" placeholder="Enter API URL" />
+
+    <div id="bodySection">
+      <label>Request Body (JSON)</label>
+      <textarea id="requestBody"></textarea>
+      <small>Body is required only for POST requests</small>
+    </div>
+
+    <button id="sendBtn" class="send-btn">Send Request</button>
+  </section>
+
+  <!-- RESPONSE -->
+  <section class="card">
+    <h2>2️⃣ Response</h2>
+
+    <div class="meta">
+      <span>Status: <strong id="statusCode">–</strong></span>
+      <span>Time: <strong id="responseTime">–</strong> ms</span>
+    </div>
+
+    <div class="actions">
+      <button id="copyBtn">Copy Response</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <pre id="responseOutput">Response will appear here</pre>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="card full">
+    <h2>3️⃣ What is happening?</h2>
+    <ul id="guide"></ul>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>REST API Client Simulator</p>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
